@@ -26,15 +26,17 @@ class Auth extends BaseController
         $validation = Services::validation();
         $rules      = config('Validation')->register;
 
-        if (! $validation->setRules($rules)->run($this->request->getJSON(true) ?? $this->request->getPost())) {
+        $input = $this->requestData();
+
+        if (! $validation->setRules($rules)->run($input)) {
             return $this->jsonError('Validation failed', 422, $validation->getErrors());
         }
 
         $data = [
-            'name'       => $this->request->getVar('name'),
-            'email'      => $this->request->getVar('email'),
-            'password'   => $this->request->getVar('password'),
-            'company_id' => (int) $this->request->getVar('company_id'),
+            'name'       => $input['name'] ?? '',
+            'email'      => $input['email'] ?? '',
+            'password'   => $input['password'] ?? '',
+            'company_id' => (int) ($input['company_id'] ?? 0),
         ];
 
         $result = $this->auth->register($data);
@@ -50,13 +52,15 @@ class Auth extends BaseController
         $validation = Services::validation();
         $rules      = config('Validation')->login;
 
-        if (! $validation->setRules($rules)->run($this->request->getJSON(true) ?? $this->request->getPost())) {
+        $input = $this->requestData();
+
+        if (! $validation->setRules($rules)->run($input)) {
             return $this->jsonError('Validation failed', 422, $validation->getErrors());
         }
 
         $result = $this->auth->login(
-            (string) $this->request->getVar('email'),
-            (string) $this->request->getVar('password'),
+            (string) ($input['email'] ?? ''),
+            (string) ($input['password'] ?? ''),
         );
 
         if ($result === null) {

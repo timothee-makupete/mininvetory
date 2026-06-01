@@ -29,13 +29,15 @@ class Inventory extends BaseController
     {
         $validation = Services::validation();
 
-        if (! $validation->setRules(config('Validation')->inventory)->run($this->request->getJSON(true) ?? [])) {
+        $input = $this->requestData();
+
+        if (! $validation->setRules(config('Validation')->inventory)->run($input)) {
             return $this->jsonError('Validation failed', 422, $validation->getErrors());
         }
 
         $id = $this->inventory->insert([
-            'item_name' => $this->request->getVar('item_name'),
-            'quantity'  => (int) $this->request->getVar('quantity'),
+            'item_name' => $input['item_name'] ?? '',
+            'quantity'  => (int) ($input['quantity'] ?? 0),
         ]);
 
         return $this->jsonSuccess(
@@ -57,13 +59,15 @@ class Inventory extends BaseController
 
         $rules = config('Validation')->inventory;
 
-        if (! Services::validation()->setRules($rules)->run($this->request->getJSON(true) ?? [])) {
+        $input = $this->requestData();
+
+        if (! Services::validation()->setRules($rules)->run($input)) {
             return $this->jsonError('Validation failed', 422, Services::validation()->getErrors());
         }
 
         $this->inventory->update($id, [
-            'item_name' => $this->request->getVar('item_name'),
-            'quantity'  => (int) $this->request->getVar('quantity'),
+            'item_name' => $input['item_name'] ?? '',
+            'quantity'  => (int) ($input['quantity'] ?? 0),
         ]);
 
         return $this->jsonSuccess(['item' => $this->inventory->find($id)], 'Item updated');

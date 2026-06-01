@@ -48,18 +48,16 @@ class TenantFilter implements FilterInterface
             return;
         }
 
-        $json = $request->getJSON(true);
-
-        if (is_array($json) && array_key_exists('company_id', $json)) {
-            unset($json['company_id']);
-            $request->setBody(json_encode($json));
+        // Only touch JSON bodies — web forms use application/x-www-form-urlencoded.
+        if (! \is_json_request($request)) {
+            return;
         }
 
-        $post = $request->getPost();
+        $json = \safe_request_json($request);
 
-        if (is_array($post) && array_key_exists('company_id', $post)) {
-            unset($post['company_id']);
-            // POST vars are immutable in CI4; controllers must use tenant context only.
+        if ($json !== null && array_key_exists('company_id', $json)) {
+            unset($json['company_id']);
+            $request->setBody(json_encode($json));
         }
     }
 }

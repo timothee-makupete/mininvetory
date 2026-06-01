@@ -44,4 +44,12 @@ abstract class BaseController extends Controller
 
         return $this->response->setStatusCode($code)->setJSON($payload);
     }
+
+    /**
+     * @return array<string, mixed>
+     */
+    protected function requestData(): array
+    {
+        return \request_input_data($this->request);
+    }
 }

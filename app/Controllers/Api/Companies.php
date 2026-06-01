@@ -32,12 +32,14 @@ class Companies extends BaseController
     {
         $validation = Services::validation();
 
-        if (! $validation->setRules(config('Validation')->company)->run($this->request->getJSON(true) ?? [])) {
+        $input = $this->requestData();
+
+        if (! $validation->setRules(config('Validation')->company)->run($input)) {
             return $this->jsonError('Validation failed', 422, $validation->getErrors());
         }
 
         $id = $this->companies->insert([
-            'company_name' => $this->request->getVar('company_name'),
+            'company_name' => $input['company_name'] ?? '',
         ]);
 
         $company = $this->companies->find($id);
@@ -55,12 +57,14 @@ class Companies extends BaseController
 
         $validation = Services::validation();
 
-        if (! $validation->setRules(config('Validation')->company)->run($this->request->getJSON(true) ?? [])) {
+        $input = $this->requestData();
+
+        if (! $validation->setRules(config('Validation')->company)->run($input)) {
             return $this->jsonError('Validation failed', 422, $validation->getErrors());
         }
 
         $this->companies->update($id, [
-            'company_name' => $this->request->getVar('company_name'),
+            'company_name' => $input['company_name'] ?? '',
         ]);
 
         return $this->jsonSuccess(['company' => $this->companies->find($id)], 'Company updated');
