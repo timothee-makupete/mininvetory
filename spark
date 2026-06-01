@@ -3,17 +3,49 @@
 
 declare(strict_types=1);
 
-use CodeIgniter\Boot;
-use Config\Paths;
+/*
+ * --------------------------------------------------------------------------
+ * CodeIgniter command-line tool
+ * --------------------------------------------------------------------------
+ */
+
+$minPhpVersion = '8.1';
+
+if (version_compare(PHP_VERSION, $minPhpVersion, '<')) {
+    echo "PHP {$minPhpVersion}+ required. You are running " . PHP_VERSION . PHP_EOL;
+    exit(1);
+}
 
 define('FCPATH', __DIR__ . DIRECTORY_SEPARATOR . 'public' . DIRECTORY_SEPARATOR);
 
 chdir(FCPATH);
 
-require __DIR__ . '/app/Config/Paths.php';
+$pathsConfig = __DIR__ . '/app/Config/Paths.php';
 
-$paths = new Paths();
+if (! is_file($pathsConfig)) {
+    echo 'Cannot find app/Config/Paths.php.' . PHP_EOL;
+    exit(1);
+}
 
-require $paths->systemDirectory . '/Boot.php';
+require $pathsConfig;
 
-exit(Boot::bootSpark($paths));
+$paths = new Config\Paths();
+
+$bootFile = $paths->systemDirectory . '/Boot.php';
+
+if (! is_file($bootFile)) {
+    echo PHP_EOL;
+    echo 'CodeIgniter is not installed yet.' . PHP_EOL;
+    echo 'The vendor folder is missing. Run from the project root:' . PHP_EOL;
+    echo PHP_EOL;
+    echo '  composer install' . PHP_EOL;
+    echo PHP_EOL;
+    echo 'On XAMPP, if composer fails, enable extension=zip in C:\\xampp\\php\\php.ini' . PHP_EOL;
+    echo 'then run: install-deps.bat' . PHP_EOL;
+    echo PHP_EOL;
+    exit(1);
+}
+
+require $bootFile;
+
+exit(CodeIgniter\Boot::bootSpark($paths));

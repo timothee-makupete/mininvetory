@@ -32,6 +32,26 @@ CodeIgniter 4 requires the PHP **intl** extension.
 
 If `intl` still does not appear, ensure the `extension_dir` in `php.ini` points to `C:\xampp\php\ext` and that `php_intl.dll` exists in that folder.
 
+### Missing `ext-zip` (Composer cannot extract packages)
+
+In `C:\xampp\php\php.ini`, enable:
+
+```ini
+extension=zip
+```
+
+Then run `composer install` again.
+
+### `vendor` folder missing / Boot.php not found
+
+You must run **`composer install`** successfully before `php spark` works. On XAMPP, double-click or run:
+
+```bat
+install-deps.bat
+```
+
+This downloads Composer (if needed), checks extensions, and installs dependencies into `vendor/`.
+
 ### JWT security advisory (blocked package)
 
 This project uses `firebase/php-jwt` **v7+**, which is not affected by the v6 advisory. If you still see advisory errors, run:
@@ -68,8 +88,28 @@ jwt.secret = change-this-to-a-random-string-at-least-32-chars-long
 
 ### 3. Create database
 
+**Option A — batch script (XAMPP):**
+
+```bat
+setup-database.bat
+```
+
+**Option B — MySQL command line:**
+
+```bat
+C:\xampp\mysql\bin\mysql.exe -u root -e "CREATE DATABASE IF NOT EXISTS mininventory CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
+```
+
+**Option C — phpMyAdmin:** run:
+
 ```sql
 CREATE DATABASE mininventory CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+```
+
+**Option D — CodeIgniter:**
+
+```bat
+php spark db:create mininventory
 ```
 
 Or import `database/schema.sql` (optional — migrations are preferred).
