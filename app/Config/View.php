@@ -1,0 +1,18 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Config;
+
+use CodeIgniter\Config\View as BaseView;
+
+class View extends BaseView
+{
+    public array $filters = [];
+
+    public array $plugins = [];
+
+    public bool $saveData = true;
+
+    public array $decorators = [];
+}

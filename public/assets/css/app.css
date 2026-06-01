@@ -1,0 +1,299 @@
+:root {
+    --app-primary: #4f46e5;
+    --app-primary-dark: #4338ca;
+    --app-accent: #06b6d4;
+    --app-surface: #ffffff;
+    --app-bg: #f1f5f9;
+    --app-border: #e2e8f0;
+    --app-text: #0f172a;
+    --app-muted: #64748b;
+    --app-success: #10b981;
+    --app-danger: #ef4444;
+    --app-shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 4px 16px rgba(15, 23, 42, 0.06);
+    --app-shadow-lg: 0 8px 30px rgba(15, 23, 42, 0.12);
+    --app-radius: 0.75rem;
+}
+
+body.app-body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--app-bg);
+    color: var(--app-text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.app-navbar {
+    background: linear-gradient(135deg, var(--app-primary) 0%, var(--app-primary-dark) 100%) !important;
+    box-shadow: var(--app-shadow);
+    padding-block: 0.75rem;
+}
+
+.app-navbar .navbar-brand {
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.app-navbar .nav-link {
+    font-weight: 500;
+    border-radius: 0.5rem;
+    padding: 0.4rem 0.85rem !important;
+    transition: background 0.15s ease;
+}
+
+.app-navbar .nav-link:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.app-main {
+    flex: 1;
+}
+
+.app-card {
+    border: 1px solid var(--app-border);
+    border-radius: var(--app-radius);
+    box-shadow: var(--app-shadow);
+    background: var(--app-surface);
+    overflow: hidden;
+}
+
+.app-card .card-header {
+    background: var(--app-surface);
+    border-bottom: 1px solid var(--app-border);
+    font-weight: 600;
+    padding: 1rem 1.25rem;
+}
+
+.app-card-accent {
+    border-top: 3px solid var(--app-primary);
+}
+
+.stat-card {
+    border: none;
+    border-radius: var(--app-radius);
+    box-shadow: var(--app-shadow);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--app-shadow-lg);
+}
+
+.stat-card .stat-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+}
+
+.stat-card .stat-icon.primary {
+    background: rgba(79, 70, 229, 0.12);
+    color: var(--app-primary);
+}
+
+.stat-card .stat-icon.success {
+    background: rgba(16, 185, 129, 0.12);
+    color: var(--app-success);
+}
+
+.stat-card .stat-icon.info {
+    background: rgba(6, 182, 212, 0.12);
+    color: var(--app-accent);
+}
+
+.welcome-banner {
+    background: linear-gradient(135deg, var(--app-primary) 0%, #7c3aed 100%);
+    border-radius: var(--app-radius);
+    color: #fff;
+    box-shadow: var(--app-shadow-lg);
+    overflow: hidden;
+    position: relative;
+}
+
+.welcome-banner::after {
+    content: '';
+    position: absolute;
+    right: -2rem;
+    top: -2rem;
+    width: 140px;
+    height: 140px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 50%;
+}
+
+.welcome-banner .banner-icon {
+    font-size: 2.5rem;
+    opacity: 0.9;
+}
+
+.auth-wrapper {
+    min-height: calc(100vh - 120px);
+    display: flex;
+    align-items: center;
+    padding: 2rem 0;
+}
+
+.auth-card {
+    border: none;
+    border-radius: 1rem;
+    box-shadow: var(--app-shadow-lg);
+    overflow: hidden;
+}
+
+.auth-card .auth-header {
+    background: linear-gradient(135deg, var(--app-primary) 0%, var(--app-primary-dark) 100%);
+    color: #fff;
+    padding: 2rem 1.5rem;
+    text-align: center;
+}
+
+.auth-card .auth-header .auth-logo {
+    width: 56px;
+    height: 56px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.75rem;
+    margin-bottom: 0.75rem;
+}
+
+.input-icon-group .input-group-text {
+    background: #f8fafc;
+    border-right: none;
+    color: var(--app-muted);
+}
+
+.input-icon-group .form-control,
+.input-icon-group .form-select {
+    border-left: none;
+    padding-left: 0;
+}
+
+.input-icon-group .form-control:focus,
+.input-icon-group .form-select:focus {
+    box-shadow: none;
+    border-color: var(--app-border);
+}
+
+.input-icon-group:focus-within .input-group-text,
+.input-icon-group:focus-within .form-control,
+.input-icon-group:focus-within .form-select {
+    border-color: var(--app-primary);
+}
+
+.input-icon-group:focus-within .input-group-text {
+    color: var(--app-primary);
+}
+
+.btn-app-primary {
+    background: var(--app-primary);
+    border-color: var(--app-primary);
+    font-weight: 600;
+    padding: 0.6rem 1rem;
+}
+
+.btn-app-primary:hover {
+    background: var(--app-primary-dark);
+    border-color: var(--app-primary-dark);
+}
+
+.inventory-table thead th {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--app-muted);
+    font-weight: 600;
+    border-bottom-width: 1px;
+    padding: 0.85rem 1.25rem;
+}
+
+.inventory-table tbody td {
+    padding: 1rem 1.25rem;
+    vertical-align: middle;
+}
+
+.inventory-table tbody tr {
+    transition: background 0.12s ease;
+}
+
+.item-name-cell {
+    font-weight: 600;
+}
+
+.qty-badge {
+    font-variant-numeric: tabular-nums;
+    min-width: 2.5rem;
+    font-weight: 600;
+}
+
+.qty-badge.low {
+    background: #fef3c7 !important;
+    color: #b45309 !important;
+}
+
+.qty-badge.out {
+    background: #fee2e2 !important;
+    color: #b91c1c !important;
+}
+
+.empty-state {
+    padding: 3rem 1.5rem;
+    text-align: center;
+}
+
+.empty-state .empty-icon {
+    font-size: 3rem;
+    color: #cbd5e1;
+    margin-bottom: 1rem;
+}
+
+.app-footer {
+    border-top: 1px solid var(--app-border);
+    background: var(--app-surface);
+    color: var(--app-muted);
+    font-size: 0.875rem;
+    padding: 1rem 0;
+    margin-top: auto;
+}
+
+.alert-app {
+    border: none;
+    border-radius: var(--app-radius);
+    box-shadow: var(--app-shadow);
+}
+
+.alert-app .alert-icon {
+    font-size: 1.25rem;
+    flex-shrink: 0;
+}
+
+.action-btn-group .btn {
+    padding: 0.35rem 0.65rem;
+}
+
+.modal-content {
+    border: none;
+    border-radius: var(--app-radius);
+    box-shadow: var(--app-shadow-lg);
+}
+
+.modal-header {
+    border-bottom: 1px solid var(--app-border);
+}
+
+.modal-footer {
+    border-top: 1px solid var(--app-border);
+    background: #f8fafc;
+}
+
+@media (max-width: 576px) {
+    .welcome-banner .banner-icon {
+        display: none;
+    }
+}
