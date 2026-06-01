@@ -36,12 +36,5 @@ app/
 └── Views/
 ```
 
-## Security
 
-- `company_id` is never accepted from clients on inventory routes
-- All tenant queries include `WHERE company_id = <session/jwt>`
-- Passwords hashed with `password_hash()` / verified with `password_verify()`
 
-## License
-
-MIT
